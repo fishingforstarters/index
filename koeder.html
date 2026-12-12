@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angelassistent für Einsteiger</title>
+<style>
+:root{--bg:#e8f2f0;--card:#fff;--ink:#0f2d38;--mut:#58757e;--ac:#0d6e7a;--hi:#ff6a2b;--bd:#cfe2e1;--soft:#f1f8f7;--hero:#0b2e3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a20;--card:#102830;--ink:#e4f1f2;--mut:#8fb0b6;--ac:#47c6d2;--bd:#21424b;--soft:#15313a;--hero:#06141a}}
+:root[data-theme="dark"]{--bg:#081a20;--card:#102830;--ink:#e4f1f2;--mut:#8fb0b6;--ac:#47c6d2;--bd:#21424b;--soft:#15313a;--hero:#06141a}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{background:var(--hero);color:#e8f6f6;padding:28px 20px 56px;text-align:center}
+header h1{margin:0 0 6px;font:700 clamp(1.7rem,5vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+header p{margin:0 auto;max-width:34em;color:#a9cbd0}
+main{max-width:760px;margin:-34px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(8,50,60,.14)}
+.track{position:relative;height:26px;margin:0 6px 16px}
+.track:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px dashed var(--bd)}
+.float{position:absolute;top:0;width:14px;height:26px;margin-left:-7px;transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.float i{display:block;width:14px;height:14px;border-radius:50%;background:linear-gradient(var(--hi) 55%,#fff 55%);border:1px solid var(--hi);margin-top:5px}
+.step{font-size:.85rem;color:var(--mut);margin:0 0 4px}
+h2{margin:0 0 16px;font:700 1.5rem/1.25 Georgia,serif}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px;background:var(--soft);border:2px solid var(--bd);border-radius:14px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--hi);transform:translateY(-2px)}
+.opt:focus-visible,.btn:focus-visible,.alt:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.opt .e{font-size:2rem;line-height:1}.opt b{display:block}.opt span span{color:var(--mut);font-size:.88rem}
+.btn{margin-top:16px;background:none;border:0;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.pic{background:linear-gradient(#7fc4cf,#2a7f92 70%,#1b5a6a);border-radius:14px;padding:6px 10px 0;display:flex;justify-content:center}
+.pic svg{width:100%;max-width:380px;height:auto;display:block}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin:16px 0 2px}
+.top h2{margin:0}.pct{background:var(--hi);color:#fff;font-weight:700;border-radius:99px;padding:3px 12px;font-size:.9rem}
+.sci{color:var(--mut);margin:0 0 12px;font-style:italic}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:14px}
+.box{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.box h3{margin:0 0 6px;font-size:1rem}.box p{margin:0}
+.bar{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:10px 0 2px}
+.bar i{height:16px;border-radius:3px;background:var(--bd)}.bar i.on{background:var(--hi)}
+.ax{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span,.chips button{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 11px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}.chips button:hover{border-color:var(--hi)}.lb{margin:10px 0 4px;font-size:.85rem;color:var(--mut)}.bd{margin-top:10px;font-size:.92rem;color:var(--mut);min-height:1.5em}
+.alts{margin-top:18px}.alts h3{margin:0 0 8px;font-size:1rem}
+.alt{display:flex;justify-content:space-between;width:100%;margin-bottom:8px;padding:10px 14px;background:var(--soft);border:1px solid var(--bd);border-radius:10px;color:var(--ink);font:inherit;cursor:pointer}
+.alt:hover{border-color:var(--hi)}
+.note{margin-top:16px;font-size:.85rem;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Dein Angelassistent</h1><p>Finde mit ein paar Fragen eine passende Fischart oder schlag im Fischlexikon nach – mit Steckbrief, Ködern, Zeiten und Tipps.</p></header>
+<main><div class="card"><div class="track"><div class="float" id="fl"><i></i></div></div><div id="app"></div></div></main>
+<script>
+var SEA=["Frühling","Sommer","Herbst","Winter"];
+var Q=[
+{k:"t",q:"Was möchtest du fangen?",o:[["f","🐟","Friedfisch","Ruhig und geduldig – ideal für den Einstieg"],["r","🦈","Raubfisch","Spannender Drill, mit Kunstköder oder Köderfisch"]]},
+{k:"w",q:"Wo willst du angeln?",o:[["s","🏞️","See oder Teich","Stillwasser"],["f","🌊","Fluss oder Bach","Fließgewässer"]]},
+{k:"z",q:"In welcher Jahreszeit?",o:[[0,"🌱","Frühling",""],[1,"☀️","Sommer",""],[2,"🍂","Herbst",""],[3,"❄️","Winter",""]]},
+{k:"a",q:"Wie möchtest du angeln?",o:[["r","🪑","Ruhig und entspannt","Rute auslegen, Pose beobachten"],["a","🚶","Aktiv und beweglich","Werfen, einholen, Stelle wechseln"],["b","🤷","Ist mir egal","Ich bin für alles offen"]]},
+{k:"b",q:"Wie viel willst du für die Ausrüstung ausgeben?",o:[[1,"💶","Bis ca. 80 €","Einfaches Einsteiger-Set"],[2,"💰","80 bis 200 €","Solide Ausrüstung"],[3,"💎","Über 200 €","Spezialgerät ist kein Problem"]]},
+{k:"k",q:"Welche Köderart magst du?",o:[["n","🪱","Naturköder","Wurm, Made, Mais, Brot, Köderfisch"],["k","🎣","Kunstköder","Gummifisch, Wobbler, Spinner, Fliege"],["b","🤷","Beides","Ich probiere gern aus"]]}];
+/* t=Typ, w=Gewässer, z=gute Jahreszeiten, a=Stil, d=Schwierigkeit 1-3, h=Zeitfenster je Jahreszeit */
+var F=[
+{n:"Rotauge (Plötze)",l:"Rutilus rutilus",t:"f",w:"sf",z:[0,1,2,3],a:"r",d:1,g:"15–35 cm",h:["7-11,16-19","5-9,18-21","8-15","11-14"],k:["Maden","Mais","Brotflocke","Teig"],tip:"Feine Pose, kleiner Haken, regelmäßig ein paar Körner anfüttern. Der Klassiker für den ersten Fang.",v:{b:"#8d9ca3",l:"#e8eef0",f:"#e0533b",rx:62,ry:26}},
+{n:"Brachse (Brasse)",l:"Abramis brama",t:"f",w:"sf",z:[1,2],a:"r",d:2,g:"30–60 cm",h:["6-10","4-8,20-23","7-12","11-14"],k:["Wurmstücke","Madenbündel","Mais","Futterkorb"],tip:"Brachsen ziehen in Schwärmen. Mit Futterkorb am Grund bleibst du am Platz und lockst sie an.",v:{b:"#a99a74",l:"#e8dfc6",f:"#7b6f55",rx:56,ry:34}},
+{n:"Karpfen",l:"Cyprinus carpio",t:"f",w:"s",z:[1,2],a:"r",d:2,g:"40–80 cm",h:["8-12,17-20","5-9,19-23","9-15","12-15"],k:["Mais","Boilies","Teig","Frolic"],tip:"Stabile Rute, starke Schnur und Geduld. Karpfen ziehen kräftig – Bremse der Rolle vorher einstellen.",v:{b:"#b08a3e",l:"#ecd9a0",f:"#8c6a2a",rx:64,ry:32,bb:1}},
+{n:"Schleie",l:"Tinca tinca",t:"f",w:"s",z:[0,1],a:"r",d:2,g:"25–45 cm",h:["5-9","4-8,20-22","6-10",""],k:["Wurm","Mais","Maden","Teig"],tip:"Sie steht gern im Schilf. Angle am frühen Morgen nah an der Pflanzenkante, ganz ruhig.",v:{b:"#4f7a4a",l:"#b5c98f",f:"#3d5f3a",rx:60,ry:30}},
+{n:"Aitel (Döbel)",l:"Squalius cephalus",t:"f",w:"f",z:[0,1,2],a:"a",d:1,g:"25–50 cm",h:["8-12,17-20","6-10,18-21","9-15",""],k:["Brotflocke","Käse","Kirsche","Heuschrecke"],tip:"Schleiche leise am Ufer entlang und lass den Köder unter überhängenden Ästen treiben.",v:{b:"#7e8a6a",l:"#e6e9d8",f:"#d46a3c",rx:66,ry:26}},
+{n:"Flussbarsch",l:"Perca fluviatilis",t:"r",w:"sf",z:[0,1,2],a:"a",d:1,g:"15–35 cm",h:["9-13","5-9,18-21","10-15","11-14"],k:["Gummifisch 5–8 cm","Kleiner Spinner","Wurm","Köderfischchen"],tip:"Der beste Einsteiger-Raubfisch: beißt oft und gern. Werfe an Stege, Steine und Schilfkanten.",v:{b:"#6f8f3a",l:"#f2e8a8",f:"#e5532f",rx:56,ry:30,st:1}},
+{n:"Hecht",l:"Esox lucius",t:"r",w:"sf",z:[0,2,3],a:"a",d:2,g:"50–100 cm",h:["9-14","6-9,18-21","9-15","11-14"],k:["Wobbler","Spinner","Gummifisch 10–15 cm","Köderfisch"],tip:"Unbedingt ein Stahlvorfach verwenden, denn Hechte haben scharfe Zähne. Mit Kescher und Hakenlöser üben.",v:{b:"#5d7a3c",l:"#e7e2b5",f:"#a8602c",rx:84,ry:20,sp:1}},
+{n:"Zander",l:"Sander lucioperca",t:"r",w:"sf",z:[1,2],a:"r",d:3,g:"45–80 cm",h:["19-23","21-2","17-22","17-20"],k:["Köderfisch am Grund","Gummifisch","Twister"],tip:"Dämmerung und Nacht sind seine Zeit. Er ist scheu und braucht Feingefühl, also eher für den zweiten Schritt.",v:{b:"#7c8b8a",l:"#dfe6e4",f:"#5d6b6b",rx:80,ry:21,st:1}},
+{n:"Regenbogenforelle",l:"Oncorhynchus mykiss",t:"r",w:"sf",z:[0,2,3],a:"b",d:1,g:"25–45 cm",h:["7-11,16-19","5-8,19-21","8-14","10-14"],k:["Teig","Forellenwurm","Kleiner Spinner","Made"],tip:"Im Forellenteich sehr einsteigerfreundlich. Im kalten, sauerstoffreichen Wasser ist sie am aktivsten.",v:{b:"#8aa5a8",l:"#f2e6e3",f:"#9fb4b6",rx:70,ry:23,sp:1,rb:1}},
+{n:"Güster",l:"Blicca bjoerkna",t:"f",w:"sf",z:[1,2],a:"r",d:1,g:"15–25 cm",h:["6-10","5-9,19-22","8-13","11-14"],k:["Maden","Mais","Teig","Brotflocke"],tip:"Beißt ähnlich wie die Brachse, bleibt aber kleiner. Sehr gut für ruhige Tage mit vielen Bissen.",v:{b:"#9aa6ab",l:"#e9eff0",f:"#c46a54",rx:52,ry:31}},
+{n:"Rotfeder",l:"Scardinius erythrophthalmus",t:"f",w:"s",z:[0,1,2],a:"r",d:1,g:"15–30 cm",h:["8-12","5-9,18-21","9-14",""],k:["Brotflocke","Made","Teig","Maiskorn"],tip:"Sie steht oft knapp unter der Oberfläche. Eine kleine Pose und leichtes Anfüttern genügen.",v:{b:"#a08a52",l:"#f0dfb0",f:"#e03a2a",rx:54,ry:27}},
+{n:"Barbe",l:"Barbus barbus",t:"f",w:"f",z:[1,2],a:"r",d:2,g:"35–70 cm",h:["10-16","5-9,19-23","9-15",""],k:["Mist- oder Tauwurm","Käse","Mais","Boilies"],tip:"Lebt am Grund in strömungsreichen Abschnitten. Die Rute fest ablegen, denn der Biss ist kräftig.",v:{b:"#8a7a4a",l:"#e6dcb4",f:"#8a6a3a",rx:76,ry:24,bb:1}},
+{n:"Äsche",l:"Thymallus thymallus",t:"f",w:"f",z:[0,2,3],a:"a",d:3,g:"30–45 cm",h:["11-15","","10-15","11-14"],k:["Trockenfliege","Nymphe","Kleine Made"],tip:"Sehr scheue Fliegenfischer-Art mit strengen Schonzeiten. Erst Erfahrung sammeln, dann Äsche probieren.",v:{b:"#8e98a0",l:"#e0e4e8",f:"#6a5a8a",rx:70,ry:21,sp:1}},
+{n:"Bachforelle",l:"Salmo trutta fario",t:"r",w:"f",z:[0,1,2],a:"a",d:2,g:"20–40 cm",h:["8-12","5-9,19-21","8-14",""],k:["Kleiner Spinner","Mini-Wobbler","Tauwurm","Künstliche Fliege"],tip:"Wirf flussaufwärts und lass den Köder an Steinen und Kolken vorbeitreiben. Leise am Ufer bewegen.",v:{b:"#8c7a4e",l:"#efe0b6",f:"#b88a4a",rx:68,ry:22,sp:1}},
+{n:"Huchen (Donaulachs)",l:"Hucho hucho",t:"r",w:"f",z:[2,3,0],a:"a",d:3,g:"70–120 cm",h:["9-13","","9-14","10-14"],k:["Große Wobbler","Gummifisch","Großer Spinner"],tip:"Der König der Alpenflüsse, streng geschützt und nur an bestimmten Revieren erlaubt. Nur etwas für Fortgeschrittene.",v:{b:"#7a6a5c",l:"#e4d8cc",f:"#c0452e",rx:90,ry:19,sp:1}},
+{n:"Wels (Waller)",l:"Silurus glanis",t:"r",w:"sf",z:[1,2],a:"r",d:3,g:"80–200 cm",h:["21-4","20-5","19-1",""],k:["Tauwurmbündel","Köderfisch","Pilker"],tip:"Größter heimischer Süßwasserfisch, nachts am aktivsten. Immer zu zweit angeln und mit kräftigem Gerät.",v:{b:"#4a4a3a",l:"#c8c2a0",f:"#3a3a2e",rx:88,ry:24,bb:1}},
+{n:"Aalrutte (Quappe)",l:"Lota lota",t:"r",w:"sf",z:[3,2],a:"r",d:2,g:"30–60 cm",h:["","","18-23","18-23"],k:["Tauwurm","Köderfischstück","Made"],tip:"Winterlicher Nachtjäger am Grund. Stirnlampe mitbringen und Wärme nicht vergessen.",v:{b:"#7a6a3a",l:"#d8cc9a",f:"#5a4e2a",rx:84,ry:18,sp:1,bb:1}}];
+var G={"Rutilus rutilus":[1,"ca. 40–70 €","Steckrute 3–4 m, Stationärrolle 1000er, Schnur 0,14–0,16 mm, kleine Posen, Haken Gr. 12–16, Kescher."],
+"Abramis brama":[2,"ca. 70–120 €","Feederrute 3 m oder Posenrute, Rolle 2500er, Futterkorb, Schnur 0,20 mm, Haken Gr. 10–14."],
+"Cyprinus carpio":[2,"ca. 100–200 €","Karpfenrute 3,3 m, Rolle 5000er, Schnur 0,28 mm, Rutenhalter, Haken Gr. 6–8, Kescher und Abhakmatte."],
+"Tinca tinca":[1,"ca. 50–90 €","Posen- oder Feederrute 3,3 m, Rolle 2000er, Schnur 0,18 mm, Haken Gr. 10–12, Anfütterung."],
+"Squalius cephalus":[1,"ca. 40–80 €","Leichte Stipp- oder Spinnrute 2,7 m, Rolle 2000er, Schnur 0,18 mm, Haken Gr. 8–10, Brotflocken."],
+"Perca fluviatilis":[1,"ca. 50–90 €","Spinnrute 2,1–2,4 m (5–20 g), Rolle 2000er, geflochtene Schnur 0,08 mm mit Fluorocarbon-Vorfach, Gummifische, Jigköpfe."],
+"Esox lucius":[2,"ca. 90–160 €","Spinnrute 2,4–2,7 m (20–60 g), Rolle 3000–4000er, Geflochtene 0,12 mm, Stahlvorfach, Wobbler, Maulsperre, Lösezange, großer Kescher."],
+"Sander lucioperca":[2,"ca. 100–180 €","Rute 2,4–2,7 m (10–40 g), Rolle 3000er, Geflochtene 0,10 mm, Fluorocarbon-Vorfach, Jigköpfe, Gummifische."],
+"Oncorhynchus mykiss":[1,"ca. 40–80 €","Leichte Rute 2,4–3 m, Rolle 1000–2000er, Schnur 0,20 mm, Haken Gr. 10–12. Viele Forellenteiche verleihen Ruten."],
+"Blicca bjoerkna":[1,"ca. 40–70 €","Steck- oder Feederrute 3 m, Rolle 2000er, Schnur 0,16 mm, kleine Posen, Haken Gr. 12–14."],
+"Scardinius erythrophthalmus":[1,"ca. 30–60 €","Feine Stipprute 3–4 m, Mini-Pose, Schnur 0,12 mm, Haken Gr. 14–16."],
+"Barbus barbus":[2,"ca. 100–170 €","Feederrute 3,3–3,6 m, Rolle 3000er, Schnur 0,22 mm, Futterkorb 40–80 g, Haken Gr. 6–10."],
+"Thymallus thymallus":[3,"ab ca. 250 €","Fliegenrute 9 ft (Klasse 4–5) mit Rolle und Schnur, feine Vorfächer, Fliegen, Watthose."],
+"Salmo trutta fario":[2,"ca. 80–150 €","Spinnrute 2,1 m (3–15 g) oder Fliegenrute, Rolle 1000–2000er, Schnur 0,14 mm, kleine Spinner und Wobbler, Watschuhe."],
+"Hucho hucho":[3,"ab ca. 250 €","Kräftige Spinnrute 3 m (30–80 g), Rolle 4000–5000er, Geflochtene 0,17 mm, große Wobbler, Watausrüstung. Streng geschützt, nur mit Revierkarte."],
+"Silurus glanis":[3,"ca. 200–400 €","Welsrute 2,7–3 m (bis 600 g), kräftige Rolle, Schnur ab 0,40 mm, starke Haken, Unterfangkescher, Handschuhe."],
+"Lota lota":[2,"ca. 80–150 €","Grundrute 3 m, Rolle 3000er, Schnur 0,25 mm, Grundblei 30–60 g, Haken Gr. 4–6, Stirnlampe."]};
+F.push(
+{n:"Hasel",l:"Leuciscus leuciscus",t:"f",w:"f",z:[0,1,2],a:"a",d:1,g:"15–25 cm",h:["8-12","6-10,18-21","9-14",""],k:["Made","Brotflocke","Mini-Fliege"],tip:"Schneller Schwarmfisch in klaren Flüssen. Fische mit leichtem Gerät knapp unter der Oberfläche.",v:{b:"#9aaeb4",l:"#eef2f3",f:"#cfa86a",rx:54,ry:22}},
+{n:"Laube (Ukelei)",l:"Alburnus alburnus",t:"f",w:"sf",z:[0,1,2],a:"a",d:1,g:"10–18 cm",h:["8-12","6-10,17-21","9-13",""],k:["Made","Brotflocke","Kleine Fliege"],tip:"Zum Üben perfekt: viele Bisse an der Oberfläche, kleine Haken und feine Schnur.",v:{b:"#b6c4c8",l:"#f4f7f8",f:"#a9b6ba",rx:48,ry:17}},
+{n:"Gründling",l:"Gobio gobio",t:"f",w:"f",z:[0,1,2],a:"r",d:1,g:"10–15 cm",h:["9-13","7-11","9-14",""],k:["Made","Wurmstück","Caster"],tip:"Kleiner Grundfisch über sandigem Boden. Winzige Haken und der Köder knapp am Grund.",v:{b:"#8f8a6a",l:"#e8e4cc",f:"#7a765a",rx:46,ry:18,bb:1,sp:1}},
+{n:"Karausche",l:"Carassius carassius",t:"f",w:"s",z:[1,2],a:"r",d:2,g:"15–30 cm",h:["","6-10,19-21","8-13",""],k:["Teig","Mais","Wurm","Brotflocke"],tip:"Heimisch und selten geworden, lebt in verkrauteten Teichen. Nur fischen, wo sie erlaubt ist.",v:{b:"#b89a3a",l:"#efdc92",f:"#a07a2a",rx:50,ry:34}},
+{n:"Aland (Nerfling)",l:"Leuciscus idus",t:"f",w:"sf",z:[0,1,2],a:"r",d:2,g:"30–55 cm",h:["8-12","5-9,18-21","9-14","11-14"],k:["Brotflocke","Tauwurm","Mais","Kirsche"],tip:"Großer Verwandter des Rotauges, oft in Schwärmen. Mit Brot an der Oberfläche macht das Angeln Spaß.",v:{b:"#a9a47a",l:"#ece8c8",f:"#e0702f",rx:64,ry:26}},
+{n:"Rapfen (Schied)",l:"Aspius aspius",t:"r",w:"f",z:[0,1,2],a:"a",d:3,g:"50–90 cm",h:["8-12","5-9,18-21","9-14",""],k:["Blinker","Spinner","Wobbler","Streamer"],tip:"Schneller Jäger in Donau und großen Flüssen. Rasch einholen, sein Biss ist hart.",v:{b:"#8fa2a8",l:"#eef3f4",f:"#c9c7a8",rx:86,ry:19}},
+{n:"Kaulbarsch",l:"Gymnocephalus cernua",t:"r",w:"sf",z:[2,3,0],a:"r",d:1,g:"10–15 cm",h:["9-13","","10-15","11-14"],k:["Made","Wurmstück","Caster"],tip:"Kleiner Barschverwandter, der am Grund beißt. Ideal für kurze Ausflüge und Kinder.",v:{b:"#8a8a4a",l:"#e6e2b0",f:"#6a6a38",rx:44,ry:20,sp:1}},
+{n:"Aal",l:"Anguilla anguilla",t:"r",w:"sf",z:[1,2],a:"r",d:2,g:"50–100 cm",h:["","21-3","20-1",""],k:["Tauwurmbündel","Köderfischstück","Made"],tip:"Nachtaktiv und am Grund. Die Bestände sind geschützt, also nur, wo erlaubt und mit Schonzeiten.",v:{b:"#4a4a34",l:"#cfcb9a",f:"#3a3a2a",rx:92,ry:11}},
+{n:"Seesaibling",l:"Salvelinus umbla",t:"r",w:"s",z:[0,3,2],a:"a",d:3,g:"25–45 cm",h:["7-11","","8-12","10-14"],k:["Löffelblinker","Kleiner Spinner","Made","Teig"],tip:"Kaltwasserfisch tiefer Alpenseen, oft nur vom Boot aus. Für Fortgeschrittene.",v:{b:"#6a7a7e",l:"#f0a070",f:"#e0703a",rx:66,ry:21,sp:1}});
+Object.assign(G,{"Leuciscus leuciscus":[1,"ca. 30–60 €","Leichte Stipp- oder Spinnrute, Rolle 1000er, Schnur 0,12 mm, Haken Gr. 14–16."],
+"Alburnus alburnus":[1,"ca. 25–50 €","Feine Stipprute 3–4 m, Mini-Pose, Schnur 0,10 mm, Haken Gr. 16–18."],
+"Gobio gobio":[1,"ca. 25–50 €","Leichte Rute 2,4 m, Rolle 1000er, Schnur 0,12 mm, Haken Gr. 16, kleines Grundblei."],
+"Carassius carassius":[1,"ca. 40–70 €","Posenrute 3 m, Rolle 1500er, Schnur 0,16 mm, Haken Gr. 12–14, Pose 1 g."],
+"Leuciscus idus":[2,"ca. 70–130 €","Posen- oder Feederrute 3,3 m, Rolle 2500er, Schnur 0,20 mm, Haken Gr. 8–10."],
+"Aspius aspius":[3,"ca. 150–280 €","Spinnrute 2,7 m (15–50 g), Rolle 3000er, Geflochtene 0,10 mm, Blinker, Wobbler, Watschuhe."],
+"Gymnocephalus cernua":[1,"ca. 25–50 €","Leichte Rute 2,4 m, Rolle 1000er, Schnur 0,14 mm, Haken Gr. 12–14."],
+"Anguilla anguilla":[2,"ca. 80–140 €","Grundrute 3 m, Rolle 3500er, Schnur 0,28 mm, Grundblei 30–50 g, Haken Gr. 4–6, Stirnlampe, Kescher."],
+"Salvelinus umbla":[3,"ca. 200–350 €","Leichte Spinn- oder Schleppausrüstung, Rolle 2500er, Fluorocarbon-Vorfach, Löffelblinker, meist vom Boot. Seekarte nötig."]});
+/* Weitere Arten nur für das Fischlexikon: c=Kategorie, w=s/f/sf, k=Köder, v=[Bauch,Linie,Rücken,rx,ry,Merkmal] */
+var E=[
+{n:"Dreistachliger Stichling",l:"Gasterosteus aculeatus",c:"Kleinfisch",w:"sf",g:"5–10 cm",k:["Made","Wurm"],tip:"Erkennbar an den drei Rückenstacheln. Die Männchen bauen im Frühjahr ein Nest und bewachen die Brut.",v:["#6f8a8c","#d8e6e0","#8d9aa0",34,14]},
+{n:"Neunstachliger Stichling",l:"Pungitius pungitius",c:"Kleinfisch",w:"sf",g:"4–8 cm",k:["Made"],tip:"Hat meist 7 bis 12 kleine Rückenstacheln. Lebt gern in pflanzenreichen Gräben und Tümpeln.",v:["#7c8c70","#dfe6d5","#5e6e58",30,13]},
+{n:"Bitterling",l:"Rhodeus amarus",c:"Kleinfisch · geschützt",w:"s",g:"6–9 cm",k:["Made"],tip:"Legt seine Eier in lebende Teichmuscheln ab. Er steht unter Schutz, also nur beobachten.",v:["#7e9a8e","#c9e6d6","#c7524b",30,15,"rb"]},
+{n:"Elritze",l:"Phoxinus phoxinus",c:"Kleinfisch",w:"f",g:"6–12 cm",k:["Made","Wurm"],tip:"Bachbewohner in kalten, klaren Gewässern. Am besten mit feiner Montage und Maden angeln.",v:["#8aa0a0","#e6eeee","#c58a4a",40,15]},
+{n:"Moderlieschen",l:"Leucaspius delineatus",c:"Kleinfisch",w:"s",g:"6–10 cm",k:["Made","Brot"],tip:"Lebt schwarmweise nahe der Oberfläche in Teichen und Altwässern.",v:["#b9c9c6","#f2f7f5","#8fa9a5",38,13]},
+{n:"Schneider",l:"Alburnoides bipunctatus",c:"Kleinfisch",w:"f",g:"8–12 cm",k:["Made"],tip:"Typischer Bewohner kiesiger Flussabschnitte. Erkennbar an zwei dunklen Punkten an der Seite.",v:["#9fa9a0","#eef0ea","#7f8a82",44,14]},
+{n:"Bachschmerle",l:"Barbatula barbatula",c:"Kleinfisch",w:"f",g:"8–15 cm",k:["Made","Wurm"],tip:"Bodenfisch mit sechs Bartfäden. Versteckt sich unter Steinen und im Kies.",v:["#8c7d5c","#e9e0c4","#6d5f44",40,12]},
+{n:"Steinbeißer",l:"Cobitis taenia",c:"Kleinfisch · geschützt",w:"f",g:"7–12 cm",k:["Made","Wurm"],tip:"Wühlt im Sand und Schlamm und schluckt zusätzlich Luft, die er über den Darm aufnimmt.",v:["#a8956e","#eadfc4","#7d6d4c",34,11]},
+{n:"Schlammpeitzger",l:"Misgurnus fossilis",c:"Kleinfisch · geschützt",w:"s",g:"25–35 cm",k:["Wurm","Made"],tip:"Seltener Schlammbewohner, der sich bei Trockenheit in den Schlamm zurückzieht. Streng geschützt.",v:["#7c6a4a","#d3c3a0","#5b4b34",46,11]},
+{n:"Nase",l:"Chondrostoma nasus",c:"Friedfisch",w:"f",g:"25–50 cm",k:["Wurm","Teig"],tip:"Weidet Algen von Steinen ab. Sie ist scheu, beißt aber regelmäßig, wenn der Köder am Grund liegt.",v:["#a7b09a","#eef0e3","#7f8a6e",62,22]},
+{n:"Giebel (Silberkarausche)",l:"Carassius gibelio",c:"Friedfisch",w:"s",g:"20–35 cm",k:["Teig","Mais","Brot"],tip:"Eine silbrig glänzende Karausche, die sich oft ohne Männchen fortpflanzt. Sehr zäh und in Teichen häufig.",v:["#b8bcc0","#eef1f0","#9aa0a4",50,30]},
+{n:"Zährte",l:"Vimba vimba",c:"Friedfisch · geschützt",w:"f",g:"30–50 cm",k:["Made","Wurm"],tip:"Schwarmfisch der großen Flüsse, vor allem der Donau. Durch Gewässerverbau selten geworden.",v:["#a6b2b4","#f2f5f5","#8a9aa0",70,18]},
+{n:"Zope",l:"Ballerus ballerus",c:"Friedfisch",w:"f",g:"15–30 cm",k:["Made","Mais","Wurm"],tip:"Ähnelt der Brachse, hat aber große Augen und einen schmaleren Körper. Lebt in Donau-Altwässern.",v:["#a09a80","#ede7cf","#7f7a60",54,25]},
+{n:"Ziege (Sichling)",l:"Pelecus cultratus",c:"Friedfisch",w:"f",g:"25–45 cm",k:["Brot","Made"],tip:"Silbriger Schnellschwimmer mit scharfem Bauchkiel. Schnappt Insekten dicht unter der Oberfläche.",v:["#aeb9c0","#f2f6f8","#7f8d96",78,15]},
+{n:"Sterlet",l:"Acipenser ruthenus",c:"Stör · geschützt",w:"f",g:"40–80 cm",k:["Tauwurm","Wurm"],tip:"Kleiner Stör der Donau. Streng geschützt, bitte nicht befischen.",v:["#8c8478","#e6e0d2","#5f574c",78,14]},
+{n:"Zingel",l:"Zingel zingel",c:"Raubfisch · geschützt",w:"f",g:"20–40 cm",k:["Wurm","Made","Gummifisch"],tip:"Barschverwandter mit gestreifter Rückenflosse, der am Grund großer Flüsse lebt. Streng geschützt.",v:["#8f8560","#e8dcb0","#5d5438",50,18,"st"]},
+{n:"Schrätzer",l:"Gymnocephalus schraetser",c:"Raubfisch · geschützt",w:"f",g:"15–25 cm",k:["Made","Wurm"],tip:"Kleiner Barschverwandter der Donau mit dunklen Flecken. Sehr selten und geschützt.",v:["#7e7758","#e2dbb4","#4f4a33",42,15,"sp"]},
+{n:"Sonnenbarsch",l:"Lepomis gibbosus",c:"Raubfisch · eingeführt",w:"s",g:"10–20 cm",k:["Made","Wurm","Mais"],tip:"Stammt aus Nordamerika und ist in vielen Teichen zu finden. Sehr fangfreudig, ideal für Kinder.",v:["#4a7a5a","#f2c64a","#d9643a",40,20]},
+{n:"Schwarzmundgrundel",l:"Neogobius melanostomus",c:"Kleinfisch · eingewandert",w:"f",g:"10–20 cm",k:["Wurm","Made"],tip:"Über Schifffahrtswege eingewandert und in der Donau weit verbreitet. Mit Saugscheibe am Grund.",v:["#5a5448","#b8a98a","#3c3a33",44,15,"sp"]},
+{n:"Donaukaulbarsch",l:"Gymnocephalus baloni",c:"Kleinfisch · selten",w:"f",g:"8–12 cm",k:["Made","Wurm"],tip:"Kleiner, seltener Kaulbarsch der Donau, der sich am Grund aufhält.",v:["#8d8a5a","#e5e0a6","#6a6640",36,15,"sp"]},
+{n:"Seeforelle",l:"Salmo trutta lacustris",c:"Raubfisch",w:"s",g:"40–100 cm",k:["Köderfisch","Gummifisch","Wobbler"],tip:"Wanderform der Bachforelle, die in großen Seen lebt und zum Laichen in Zuflüsse zieht. Oft vom Boot aus gefangen.",v:["#7e8f98","#e8eef0","#5d6d75",72,22,"sp"]},
+{n:"Bachsaibling",l:"Salvelinus fontinalis",c:"Raubfisch · eingeführt",w:"f",g:"20–40 cm",k:["Teig","Wurm","Spinner"],tip:"Aus Nordamerika eingeführter Saibling mit hellen Punkten. Liebt kaltes, sauerstoffreiches Wasser.",v:["#5e7a80","#e9e0d2","#d6683b",62,21,"sp"]},
+{n:"Atlantischer Lachs",l:"Salmo salar",c:"Wanderfisch",w:"f",g:"60–120 cm",k:["Spinner","Fliege"],tip:"Wandert vom Meer zum Laichen in die Flüsse. In Mitteleuropa nur an wenigen Flüssen, wo Wiederansiedlungen laufen.",v:["#8ea4b0","#f3f0ea","#5d7480",84,21,"sp"]},
+{n:"Meerforelle",l:"Salmo trutta trutta",c:"Wanderfisch",w:"f",g:"40–80 cm",k:["Spinner","Blinker"],tip:"Silberne Wanderform der Bachforelle aus Nord- und Ostsee. Steigt im Herbst in die Flüsse auf.",v:["#9aa8a6","#f0f4f2","#6e7d7b",68,21,"sp"]},
+{n:"Renke (Felchen)",l:"Coregonus lavaretus",c:"Friedfisch",w:"s",g:"30–50 cm",k:["Spinner","Made"],tip:"Silbriger Seenfisch, der im Freiwasser Plankton frisst. Typisch für kalte, sauerstoffreiche Seen.",v:["#a7b3b8","#f5f7f8","#7b8a90",62,22]},
+{n:"Graskarpfen (Amur)",l:"Ctenopharyngodon idella",c:"Friedfisch · eingeführt",w:"s",g:"60–100 cm",k:["Mais","Brot"],tip:"Frisst am liebsten Wasserpflanzen und wird deshalb in Teichen zur Krautbekämpfung eingesetzt.",v:["#6e8a4a","#d8e0a0","#4d6a34",82,30]},
+{n:"Silberkarpfen",l:"Hypophthalmichthys molitrix",c:"Friedfisch · eingeführt",w:"s",g:"50–90 cm",k:["Teig","Mais"],tip:"Filtert Plankton aus dem Wasser und springt bei Erschrecken oft aus dem Wasser. Mit Ködern schwer zu fangen.",v:["#b2bfc4","#f5f8f9","#8d9ba1",78,27]},
+{n:"Blaubandbärbling",l:"Pseudorasbora parva",c:"Kleinfisch · eingeführt",w:"s",g:"5–10 cm",k:["Made"],tip:"Stammt aus Ostasien und verdrängt in manchen Teichen heimische Kleinfische. Ein dunkles Längsband ziert die Seite.",v:["#8e9aa0","#e4eaec","#5f6b71",36,12]},
+{n:"Mühlkoppe",l:"Cottus gobio",c:"Kleinfisch · geschützt",w:"f",g:"8–15 cm",k:["Made","Wurm"],tip:"Kleiner Bodenbewohner sauberer Bäche mit großem Kopf. Sehr standorttreu, unter Steinen versteckt.",v:["#6e6248","#d6c9a2","#463d2b",36,17]},
+{n:"Goldfisch",l:"Carassius auratus",c:"Friedfisch · verwildert",w:"s",g:"15–30 cm",k:["Brot","Mais"],tip:"Zierform der Karausche, in Teichen oft verwildert. Kein heimischer Fisch.",v:["#f2a33a","#ffd58a","#e0802a",44,24]}];
+E.forEach(function(s){var a=s.v;s.v={b:a[0],l:a[1],f:a[2],rx:a[3],ry:a[4]};if(a[5])s.v[a[5]]=1});
+/* Raubfisch-Ausrüstung: Größenklasse A-D je Fischart, mit Baitcast/Rolle, Jigkopf, Hardbait, Softbait */
+var GT={"Perca fluviatilis":"A","Gymnocephalus cernua":"A","Sander lucioperca":"B","Esox lucius":"C","Oncorhynchus mykiss":"B","Aspius aspius":"B","Salmo trutta fario":"B","Hucho hucho":"C","Silurus glanis":"D","Salvelinus umbla":"B","Lepomis gibbosus":"A","Zingel zingel":"A","Gymnocephalus schraetser":"A","Salmo trutta lacustris":"C","Salvelinus fontinalis":"B","Salmo salar":"C","Salmo trutta trutta":"C"};
+var TIERS={
+A:{rod:"Für diese Größe reicht meist eine leichte Spinnrute (bis ca. 15 g Wurfgewicht) mit kleiner Stationärrolle – ein Baitcaster lohnt sich hier kaum. Bekannte Rollen: Shimano Sedona/Stradic, Daiwa Fuego/Certate, Penn Battle.",
+jig:"Jigköpfe 1,5–7 g, Haken Gr. 4–1/0 – z. B. Westin, Fox Rage, Spro, DAM Effzett. Je leichter und klarer das Gewässer, desto leichter der Kopf.",
+hb:"Kleine Wobbler, Spinner und Blinker, 3–7 cm – Rapala (Ultra Light), Salmo (Hornet), Illex, DAM Effzett.",
+sb:"Gummifische und Twister, 4–8 cm – Keitech (Easy Shiner 2–3″), Fox Rage (Zander Pro Shad klein), Relax, Berkley (PowerBait, Gulp)."},
+B:{rod:"Leichte bis mittlere Spinnrute oder ein erster leichter Baitcaster (ab ca. 10 g Wurfgewicht). Baitcast-Rollen: Abu Garcia Revo, Shimano Curado, Daiwa Tatula; Baitcast-Ruten: DAM, Spro, Savage Gear, Westin.",
+jig:"Jigköpfe 7–15 g, Haken Gr. 2/0–4/0 – Fox Rage, Westin, Spro, Berkley.",
+hb:"Wobbler und Blinker, 6–12 cm – Rapala (Shad Rap, X-Rap), Salmo, Illex (Squad Minnow), Strike Pro, DUO.",
+sb:"Gummifische, 8–14 cm – Fox Rage (Zander Pro Shad), Keitech (Fat Swing Impact), Relax, Manns."},
+C:{rod:"Hier zeigt ein kräftiger Baitcaster seine Stärken: Abu Garcia Revo Toro, Shimano Tranx, Daiwa Zillion, dazu eine kräftige Baitcast- oder Spinnrute von Savage Gear, Spro oder DAM.",
+jig:"Jigköpfe 15–40 g, Haken Gr. 5/0–8/0 – Fox Rage, Savage Gear, Westin, Spro Big Eye.",
+hb:"Große Wobbler und Jerkbaits, 12–22 cm – Salmo (Slider), Illex (Squad Minnow 128), Westin, Rapala (Magnum), DUO (Realis Jerkbait).",
+sb:"Große Gummifische, 14–25 cm – Savage Gear (3D Hybrid Pike), Fox Rage, Relax, Westin (Shadteez)."},
+D:{rod:"Welsangeln braucht sehr kräftiges Gerät: Multirollen wie Abu Garcia Toro Beast oder Okuma Catalina, dazu eine kurze, extrem kräftige Welsrute (Spro, DAM, Quantum).",
+jig:"Bleiköpfe ab 60–150 g mit massiven Haken – Black Cat, Spro, Quantum.",
+hb:"Pilker und große Wobbler, 20–30 cm – Black Cat, DAM, Spro.",
+sb:"Große Gummifische und Kopyto, 20–30 cm – Black Cat, Relax, Jenzi."}};
+function gearBox(s){var tr=GT[s.l];if(!tr)return"";var g=TIERS[tr];
+return'<div class="box" style="grid-column:1/-1"><h3>🎣 Rolle, Jigkopf &amp; Kunstköder</h3>'
++'<p><b>Baitcast / Rolle:</b> '+g.rod+'</p>'
++'<p style="margin-top:8px"><b>Jigkopf:</b> '+g.jig+'</p>'
++'<p style="margin-top:8px"><b>Hardbait:</b> '+g.hb+'</p>'
++'<p style="margin-top:8px"><b>Softbait:</b> '+g.sb+'</p>'
++'<p style="margin-top:8px;font-size:.85rem;color:var(--mut)">Marken sind bewährte Beispiele, keine Pflicht – auch andere Hersteller fangen gut.</p></div>'}
+/* Köder: [Suchwort, Name, Art n/k, Gruppe, Tipp] */
+var BD=[["made","Made","n","f","In kleinen Bündeln am feinen Haken. Der Allrounder für fast alle Friedfische."],
+["caster","Caster","n","f","Puppen der Fliegenmade, fester und wählerischer als Maden. Gut für größere Fische."],
+["mais","Mais","n","f","Dosenmais am Haken oder als Futter. Karpfen, Brachsen und Rotaugen lieben ihn."],
+["tauwurm","Tauwurm","n","fr","Ganz oder in Stücken anbieten. Fängt Aal, Barbe, Wels und viele Friedfische."],
+["brot","Brotflocke","n","f","Weiches Weißbrot, fest am Haken gedrückt. Ideal für Aitel, Rotfeder und Rotauge."],
+["käse","Käse","n","f","Würfel von streng riechendem Käse. Aitel und Barbe reagieren stark darauf."],
+["teig","Teig","n","fr","Fertigteig oder selbst gemischt. Gut für Karpfen, Schleie und Forelle."],
+["boilie","Boilies","n","f","Gekochte Kugeln mit starkem Geruch, am Haarvorfach. Der Karpfenklassiker."],
+["hanf","Hanf","n","f","Als Lockfutter streuen. Rotaugen und Brachsen kommen schnell in Fresslaune."],
+["kirsche","Kirsche","n","f","Eine ganze Kirsche am Haken im Sommer. Aitel nehmen sie gern."],
+["heuschrecke","Heuschrecke","n","f","Am grasigen Ufer an der Oberfläche treiben lassen. Aitel steigen oft hoch."],
+["köderfisch","Köderfisch","n","r","Toter Köderfisch am Grund oder an der Pose. Lebende Köderfische sind verboten."],
+["pellets","Pellets","n","f","Gepresste Futterpellets am Haar oder als Anfutter. Sehr einfach in der Anwendung."],
+["gummifisch","Gummifisch","k","r","Weicher Kunstfisch auf Jigkopf. Langsam einholen und am Grund zupfen."],
+["wobbler","Wobbler","k","r","Kunstköder mit Tauchschaufel. Gleichmäßig einkurbeln, Tiefe nach Schaufel wählen."],
+["spinner","Spinner","k","r","Drehendes Blatt mit Blitz und Vibration. Ideal für Barsch und Forelle."],
+["blinker","Blinker","k","r","Gebogenes Metall, das taumelnd sinkt. Weit werfen und mit Pausen einholen."],
+["twister","Twister","k","r","Weicher Köder mit Wedelschwanz. Zander und Barsch reagieren darauf."],
+["pilker","Pilker","k","r","Schweres Metall zum Vertikalangeln. Auf und ab bewegen, vor allem in tiefem Wasser."],
+["fliege","Fliege","k","fr","Leichter Köder an der Fliegenrute, trocken, nass oder als Streamer geführt."],
+["nymphe","Nymphe","k","fr","Sinkende Nassfliege, die Wasserinsekten nachahmt. Dicht am Grund treiben lassen."],
+["streamer","Streamer","k","r","Große Fliege, die einen Kleinfisch imitiert. Mit Zupfen führen."],
+["popper","Popper","k","r","Oberflächenköder, der plätschert. Spektakuläre Bisse am Morgen und Abend."],
+["wurm","Wurm","n","fr","Wurmstücke sind einfach und wirken fast immer. Gut für Einsteiger."]];
+function bl(n){n=n.toLowerCase();for(var i=0;i<BD.length;i++)if(n.indexOf(BD[i][0])>-1)return BD[i]}
+function kk(n){return/wobbler|spinner|gummi|twister|pilker|blinker|fliege|nymphe|streamer|löffel/i.test(n)?"k":"n"}
+function ch(a){return a.map(function(x){return'<button data-b="'+x+'">'+x+'</button>'}).join("")}
+var seen={};try{seen=JSON.parse(localStorage.getItem("ang"))||{}}catch(e){}
+var st=0,ans={},ranked=[];
+function el(i){return document.getElementById(i)}
+function fish(s){var v=s.v,rx=v.rx,ry=v.ry,c=100,t=c-rx,o="";
+o+='<svg viewBox="0 0 220 110" role="img" aria-label="Zeichnung: '+s.n+'"><defs><clipPath id="cp"><ellipse cx="'+c+'" cy="55" rx="'+rx+'" ry="'+ry+'"/></clipPath></defs>';
+o+='<polygon points="'+(t+8)+',55 '+(t-26)+','+(55-ry*.85)+' '+(t-26)+','+(55+ry*.85)+'" fill="'+v.f+'"/>';
+o+='<path d="M'+(c-rx*.3)+','+(55-ry+2)+' Q'+c+','+(55-ry-18)+' '+(c+rx*.3)+','+(55-ry+2)+'Z" fill="'+v.f+'"/>';
+o+='<path d="M'+(c-rx*.1)+','+(55+ry-2)+' Q'+(c-rx*.25)+','+(55+ry+14)+' '+(c-rx*.4)+','+(55+ry-3)+'Z" fill="'+v.f+'"/>';
+o+='<ellipse cx="'+c+'" cy="55" rx="'+rx+'" ry="'+ry+'" fill="'+v.b+'"/><g clip-path="url(#cp)">';
+o+='<ellipse cx="'+c+'" cy="'+(55+ry*.95)+'" rx="'+rx*1.1+'" ry="'+ry*.6+'" fill="'+v.l+'"/>';
+if(v.rb)o+='<rect x="'+(c-rx)+'" y="52" width="'+2*rx+'" height="6" fill="#d9687a" opacity=".55"/>';
+if(v.st)for(var i=0;i<6;i++)o+='<rect x="'+(c-rx*.5+i*rx*.2)+'" y="'+(55-ry)+'" width="5" height="'+ry*1.3+'" fill="#2d3b1c" opacity=".55"/>';
+if(v.sp)for(i=0;i<14;i++)o+='<circle cx="'+(c-rx*.7+(i*37%100)*rx*.012)+'" cy="'+(55-ry*.7+(i*53%60)*ry*.012)+'" r="2.2" fill="#2b3a2a" opacity=".5"/>';
+o+='</g><circle cx="'+(c+rx*.68)+'" cy="'+(55-ry*.22)+'" r="4.5" fill="#fff"/><circle cx="'+(c+rx*.7)+'" cy="'+(55-ry*.22)+'" r="2.4" fill="#111"/>';
+o+='<path d="M'+(c+rx-1)+','+(55+2)+' q-8,5 -14,1" stroke="#0006" fill="none" stroke-width="1.6"/>';
+if(v.bb)o+='<path d="M'+(c+rx-4)+',58 q6,6 2,11 M'+(c+rx-10)+',60 q5,7 1,12" stroke="'+v.f+'" fill="none" stroke-width="2"/>';
+return o+'</svg>'}
+function hrs(s){var o=[];s.split(",").forEach(function(r){if(!r)return;var p=r.split("-"),a=+p[0],b=+p[1];for(var h=a;h!==b;h=(h+1)%24)o.push(h)});return o}
+function fmt(s){if(!s)return"Ruhephase – kaum Bisse";return s.split(",").map(function(r){var p=r.split("-");return("0"+p[0]).slice(-2)+"–"+("0"+p[1]).slice(-2)+" Uhr"}).join(" und ")}
+function show(){var a=ans,q=Q[st];el("fl").style.left=(st/Q.length*100)+"%";
+var h='<p class="step">Frage '+(st+1)+' von '+Q.length+'</p><h2>'+q.q+'</h2><div class="opts">';
+q.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'"><span class="e">'+o[1]+'</span><span><b>'+o[2]+'</b>'+(o[3]?'<span>'+o[3]+'</span>':'')+'</span></button>'});
+h+='</div><button class="btn" id="bk">'+(st?'← Zurück':'← Startseite')+'</button>';el("app").innerHTML=h;
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans[q.k]=q.o[+b.dataset.i][0];if(st<Q.length-1){st++;show()}else{rank();res(0)}}});
+el("bk").onclick=function(){if(st){st--;show()}else menu()}}
+function rank(){ranked=F.filter(function(s){return s.t===ans.t}).map(function(s){var p=0;
+if(s.w.indexOf(ans.w)>-1)p+=3;if(s.z.indexOf(ans.z)>-1)p+=3;if(ans.a==="b"||s.a==="b"||s.a===ans.a)p+=2;p+=s.d===1?1:s.d===2?.5:0;p+=G[s.l][0]<=ans.b?1.5:-1;var ks=s.k.map(kk);p+=ans.k==="b"?1:ks.indexOf(ans.k)>-1?1.5:-1.5;
+return{s:s,p:Math.max(5,Math.min(99,Math.round(p/12*100))),j:p+Math.random()*2.5-2*(seen[s.l]||0)}}).sort(function(x,y){return y.j-x.j})}
+function res(i){var r=ranked[i],s=r.s,z=ans.z,w=hrs(s.h[z]);seen[s.l]=(seen[s.l]||0)+1;try{localStorage.setItem("ang",JSON.stringify(seen))}catch(e){}el("fl").style.left="100%";
+var h='<div class="pic">'+fish(s)+'</div><div class="top"><h2>'+(i?"":"Dein Fisch: ")+s.n+'</h2><span class="pct">'+r.p+' % Treffer</span></div><p class="sci">'+s.l+' · typisch '+s.g+'</p>';
+h+='<div class="grid"><div class="box"><h3>⏰ Beste Zeit im '+SEA[z]+'</h3><p>'+fmt(s.h[z])+'</p><div class="bar">';
+for(var k=0;k<24;k++)h+='<i class="'+(w.indexOf(k)>-1?"on":"")+'"></i>';
+h+='</div><div class="ax"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>';
+var nk=s.k.filter(function(x){return kk(x)==="n"}),kg=s.k.filter(function(x){return kk(x)==="k"}),ex=BD.filter(function(b){return b[3].indexOf(s.t)>-1&&(ans.k==="b"||b[2]===ans.k)&&!s.k.some(function(x){return bl(x)===b})}).sort(function(){return Math.random()-.5}).slice(0,4).map(function(b){return b[1]}),lb=function(t){return'<p class="lb">'+t+'</p>'};h+='<div class="box" style="grid-column:1/-1"><h3>🪱 Köderarten und Köder</h3>'+(nk.length?lb("Naturköder")+'<div class="chips">'+ch(nk)+'</div>':'')+(kg.length?lb("Kunstköder")+'<div class="chips">'+ch(kg)+'</div>':'')+(ex.length?lb("Weitere Köder zum Ausprobieren")+'<div class="chips">'+ch(ex)+'</div>':'')+'<div class="bd" id="bd">Tippe einen Köder an und erfahre, wie du ihn einsetzt.</div></div>';
+h+=gearBox(s);
+h+='<div class="box"><h3>💡 Tipp für Einsteiger</h3><p>'+s.tip+'</p></div>';
+var g=G[s.l];h+='<div class="box" style="grid-column:1/-1"><h3>🧰 Ausrüstung ('+g[1]+')</h3><p>'+g[2]+'</p>'+(g[0]>ans.b?'<p style="margin-top:8px;color:var(--hi)">Das liegt über deinem Budget. Gebraucht kaufen oder ein Leihset im Revier kann helfen.</p>':'')+'</div>';h+='<div class="box"><h3>🎯 Schwierigkeit</h3><p>'+["","Leicht – perfekt für den Anfang","Mittel – etwas Übung hilft","Anspruchsvoll – für den zweiten Schritt"][s.d]+'</p></div></div>';
+if(ranked.length>1){h+='<div class="alts"><h3>Weitere Vorschläge</h3>';ranked.forEach(function(x,j){if(j!==i&&j<4)h+='<button class="alt" data-j="'+j+'"><span>'+x.s.n+'</span><span>'+x.p+' %</span></button>'});h+='</div>'}
+h+='<p class="note">Wichtig: Für das Angeln brauchst du je nach Bundesland eine Fischerkarte oder Gastkarte. Schonzeiten, Mindestmaße und Reviergrenzen unbedingt vorher beim Revierbetreiber prüfen. Ein Tipp für den Start: Geh das erste Mal mit einer erfahrenen Person mit.</p><button class="btn" id="nx">🎲 Anderer Vorschlag</button> &nbsp; <button class="btn" id="rs">↺ Neu starten</button> &nbsp; <button class="btn" id="hm">⌂ Startseite</button>';
+el("app").innerHTML=h;document.querySelectorAll(".alt").forEach(function(b){b.onclick=function(){res(+b.dataset.j);window.scrollTo(0,0)}});
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){var d=bl(b.dataset.b);el("bd").textContent=d?d[1]+": "+d[4]:b.dataset.b+": Größe und Farbe vor Ort ausprobieren."}});el("nx").onclick=function(){rank();if(ranked[0].s===s&&ranked.length>1)ranked.push(ranked.shift());res(0);window.scrollTo(0,0)};el("rs").onclick=function(){st=0;ans={};show()};el("hm").onclick=menu}
+/* Startmenü */
+function menu(){el("fl").parentNode.style.display="none";
+el("app").innerHTML='<p class="step">Start</p><h2>Was möchtest du tun?</h2><div class="opts"><button class="opt" id="m1"><span class="e">🎣</span><span><b>Angelassistent</b><span>Ein paar Fragen, dann passende Fischart</span></span></button><button class="opt" id="m2"><span class="e">📖</span><span><b>Informieren</b><span>Alle Fischarten durchsuchen und nachlesen</span></span></button></div>';
+el("m1").onclick=function(){el("fl").parentNode.style.display="";st=0;ans={};show()};
+el("m2").onclick=lex}
+/* Fischlexikon */
+var ALL=F.concat(E).sort(function(a,b){return a.n.localeCompare(b.n,"de")});
+var SQ="";
+function catOf(s){return s.c||(s.t==="r"?"Raubfisch":"Friedfisch")}
+function wt(w){return{s:"Stillgewässer (See, Teich)",f:"Fließgewässer (Fluss, Bach)",sf:"Still- und Fließgewässer"}[w]||""}
+function lex(){el("fl").parentNode.style.display="none";
+el("app").innerHTML='<button class="btn" id="hm" style="margin:0 0 8px">← Startseite</button><h2>Fischlexikon</h2><input id="sq" type="search" placeholder="Name, lat. Name oder Köder suchen" aria-label="Fischart suchen" value="'+SQ.replace(/"/g,"&quot;")+'" style="width:100%;font:inherit;padding:12px 14px;margin:6px 0 12px;border:2px solid var(--bd);border-radius:12px;background:var(--soft);color:var(--ink)"><p class="note" id="cnt" style="margin:0 0 8px"></p><div id="lst"></div>';
+el("hm").onclick=menu;
+el("sq").oninput=function(){SQ=this.value;lsts()};
+lsts()}
+function lsts(){var q=SQ.trim().toLowerCase();
+var list=ALL.filter(function(s){return !q||(s.n+" "+s.l+" "+s.k.join(" ")+" "+catOf(s)).toLowerCase().indexOf(q)>-1});
+el("cnt").textContent=list.length+" von "+ALL.length+" Fischarten";
+el("lst").innerHTML=list.map(function(s){return'<button class="alt" data-i="'+ALL.indexOf(s)+'"><span><b>'+s.n+'</b><br><i style="color:var(--mut);font-size:.88rem">'+s.l+'</i></span><span style="color:var(--mut);font-size:.85rem;text-align:right">'+catOf(s)+'</span></button>'}).join("")||'<p class="note">Keine Fischart gefunden. Probier einen anderen Begriff.</p>';
+document.querySelectorAll("#lst .alt").forEach(function(b){b.onclick=function(){fishPage(ALL[+b.dataset.i])}})}
+function fishPage(s){el("fl").parentNode.style.display="none";
+var g=G[s.l],h='<button class="btn" id="bk2" style="margin:0 0 8px">← Alle Fischarten</button><div class="pic">'+fish(s)+'</div>'
++'<div class="top"><h2>'+s.n+'</h2><span class="pct">'+catOf(s)+'</span></div><p class="sci">'+s.l+'</p>'
++'<div class="grid"><div class="box"><h3>📏 Größe</h3><p>Typisch '+s.g+'</p></div><div class="box"><h3>🌊 Lebensraum</h3><p>'+(wt(s.w)||"–")+'</p></div>'
++'<div class="box" style="grid-column:1/-1"><h3>🪱 Köder</h3><div class="chips">'+ch(s.k)+'</div><div class="bd" id="bd">Tippe einen Köder an und erfahre, wie du ihn einsetzt.</div></div>'+gearBox(s);
+if(s.h)h+='<div class="box" style="grid-column:1/-1"><h3>⏰ Beste Zeiten</h3>'+SEA.map(function(x,i){return'<p style="margin:0 0 4px"><b>'+x+':</b> '+fmt(s.h[i])+'</p>'}).join("")+'</div>';
+h+='<div class="box"><h3>💡 Tipp</h3><p>'+s.tip+'</p></div>';
+if(s.d)h+='<div class="box"><h3>🎯 Schwierigkeit</h3><p>'+["","Leicht","Mittel","Anspruchsvoll"][s.d]+'</p></div>';
+if(g)h+='<div class="box" style="grid-column:1/-1"><h3>🧰 Ausrüstung ('+g[1]+')</h3><p>'+g[2]+'</p></div>';
+h+='</div><p class="note">Schonzeiten, Mindestmaße und Fanggenehmigungen unterscheiden sich je nach Land, Bundesland und Gewässer. Vorher beim Revierbetreiber prüfen.</p>';
+el("app").innerHTML=h;el("bk2").onclick=lex;
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){var d=bl(b.dataset.b);el("bd").textContent=d?d[1]+": "+d[4]:b.dataset.b+": Größe und Farbe vor Ort ausprobieren."}});
+window.scrollTo(0,0)}
+menu();
+</script></body></html>
